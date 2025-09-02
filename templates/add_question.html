@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background-image: url('{{ background }}');">
+    <div class="container">
+        {% if logo %}
+        <img src="{{ logo }}" alt="Logo" class="logo">
+        {% endif %}
+        <h2>Add New Question</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <form method="POST" enctype="multipart/form-data">
+            <label for="exam_id">Select Exam:</label>
+            <select name="exam_id" id="exam_id" required>
+                <option value="">-- Select Exam --</option>
+                {% for exam in exams %}
+                    <option value="{{ exam.id }}" {% if last_exam_id and exam.id == last_exam_id %}selected{% endif %}>{{ exam.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="section">Select Section:</label>
+            <select name="section" id="section" required>
+                <option value="">-- Select Section --</option>
+                {% for section_name in sections %}
+                    <option value="{{ section_name }}" {% if last_section and section_name == last_section %}selected{% endif %}>{{ section_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="photo">Question Image (Optional):</label>
+            <input type="file" name="photo" id="photo" accept="image/*">
+
+            <label for="option1">Option A:</label>
+            <input type="text" name="option1" id="option1" required>
+
+            <label for="option2">Option B:</label>
+            <input type="text" name="option2" id="option2" required>
+
+            <label for="option3">Option C:</label>
+            <input type="text" name="option3" id="option3" required>
+
+            <label for="option4">Option D:</label>
+            <input type="text" name="option4" id="option4" required>
+
+            <label for="answer">Correct Answer (A, B, C, or D):</label>
+            <select name="answer" id="answer" required>
+                <option value="">-- Select Answer --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            
+            <button type="submit">Add Question</button>
+        </form>
+        <p><a href="{{ url_for('admin_panel') }}">Back to Admin Panel</a></p>
+    </div>
+</body>
+</html>
+

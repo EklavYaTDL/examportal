@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Question Paper PDF - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background-image: url('{{ background }}');">
+    <div class="container">
+        {% if logo %}
+        <img src="{{ logo }}" alt="Logo" class="logo">
+        {% endif %}
+        <h2>Upload Question Paper PDF</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <form method="POST" enctype="multipart/form-data">
+            <label for="exam_id">Select Exam:</label>
+            <select name="exam_id" id="exam_id" required>
+                <option value="">-- Select Exam --</option>
+                {% for exam in exams %}
+                    <option value="{{ exam.id }}">{{ exam.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="question_pdf">Question Paper PDF (Each page = 1 Question):</label>
+            <input type="file" name="question_pdf" id="question_pdf" accept="application/pdf" required>
+            
+            <button type="submit">Upload PDF & Extract Questions</button>
+        </form>
+        <p><a href="{{ url_for('admin_panel') }}">Back to Admin Panel</a></p>
+    </div>
+</body>
+</html>

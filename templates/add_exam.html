@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Exam - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="background-image: url('{{ background }}');">
+    <div class="container">
+        {% if logo %}
+        <img src="{{ logo }}" alt="Logo" class="logo">
+        {% endif %}
+        <h2>Add New Exam</h2>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <label for="name">Exam Name:</label>
+            <input type="text" name="name" id="name" placeholder="e.g., General Knowledge Test" required>
+
+            <label for="date_time">Date & Time:</label>
+            <input type="datetime-local" name="date_time" id="date_time" required>
+
+            <label for="duration_minutes">Duration (minutes):</label>
+            <input type="number" name="duration_minutes" id="duration_minutes" value="60" min="1" required>
+
+            <label for="marks_per_question">Marks per Correct Question:</label>
+            <input type="number" name="marks_per_question" id="marks_per_question" value="1.0" step="0.1" required>
+
+            <label for="negative_marking_per_wrong">Negative Marking per Wrong Answer:</label>
+            <input type="number" name="negative_marking_per_wrong" id="negative_marking_per_wrong" value="0.0" step="0.01" required>
+            
+            <button type="submit">Add Exam</button>
+        </form>
+        <p><a href="{{ url_for('admin_panel') }}">Back to Admin Panel</a></p>
+    </div>
+</body>
+</html>
+
